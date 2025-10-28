@@ -1,0 +1,43 @@
+from django.urls import path
+from .views import *
+
+urlpatterns = [
+    path('mentors/', MentorListCreateAPIView.as_view(), name='mentor-list-create'),
+    path('mentor_profile/', MentorProfile.as_view(), name='mentor-profile'),
+    path('mentors/<int:pk>/', MentorDetailAPIView.as_view(), name='mentor-detail'),
+    path('mentor_batches/', MentorBatchListAPIView.as_view(), name='mentor-batch-list'),
+    path('mentor_batch_profile/', MentorBatchprofile.as_view(), name='mentor-batch-profile'),
+    path('mentor_batches/<int:batch_id>/<int:mentor_id>/', MentorBatchCreateAPIView.as_view(), name='mentor-batch-create'),
+    path('mentor_batches_det/<int:pk>/', MentorBatchDetailAPIView.as_view(), name='mentor-batch-detail'),
+    path('expertises/', ExpertiseListAPIView.as_view(), name='expertise-list'),
+    path('expertises_create/<int:id>/', ExpertiseCreateAPIView.as_view(), name='expertise-create'),
+    path('expertises/<int:pk>/', ExpertiseDetailAPIView.as_view(), name='expertise-detail'),
+    path('qualifications/', QualificationListAPIView.as_view(), name='qualification-list'),
+    path('qualifications_create/<int:id>/', QualificationCreateAPIView.as_view(), name='qualification-create'),
+    path('qualifications/<int:pk>/', QualificationDetailAPIView.as_view(), name='qualification-detail'),
+    # path('attendance/', AttendanceRecordCreate.as_view(), name='attendance-list'),
+    # path('attendance/<int:id>/', AttendanceRecordCreate.as_view(), name='attendance-detail'),
+    path('exams/', ExamListAPIView.as_view(), name='exam-list'),
+    path('exams_create/<int:id>/', ExamCreateAPIView.as_view(), name='exam-create'),
+    path('exams/<int:pk>/', ExamDetailAPIView.as_view(), name='exam-detail'),
+    path('batch/<int:batch_id>/exams/', BatchExamsAPIView.as_view(), name='batch-exams-list'),
+    path('tasks/', TaskListView.as_view(), name='task-list'),
+    path('tasks/batch/<int:batch_id>/', StudentTaskListView.as_view(), name='tasks-by-batch'),
+    path('tasks/create/<int:batch_id>/', TaskCreateView.as_view(), name='task-create'),
+    path('tasks/<int:task_id>/update/', TaskUpdateView.as_view(), name='task-update'),
+    path('tasks/<int:task_id>/delete/', TaskDeleteView.as_view(), name='task-delete'),
+    path('tasks/<int:task_id>/', TaskDetailView.as_view(), name='task-detail'),
+    path('projects/', ProjectListCreateAPIView.as_view(), name='project-list-create'),
+    path('projects/<int:pk>/', ProjectDetailAPIView.as_view(), name='project-detail'),
+    path('batch/<int:batch_id>/mentors/', BatchMentorListAPIView.as_view(), name='batch-mentor-list'),
+    path('attendance/<int:batch_id>/', AttendanceView.as_view(), name='attendance-batch'),
+    path('attendance/<int:batch_id>/<str:date>/', AttendanceView.as_view(), name='attendance'),
+    path('attendance/batch/<int:batch_id>/', AttendanceListByBatchView.as_view(), name='attendance-list-by-batch'),
+    path('person_attandance/',StudentAttandancePersonal.as_view(),name='at_pr'),
+    path('tasks/<int:task_id>/students/<int:student_id>/evaluate/', TaskEvaluationView.as_view(), name='task-evaluate'),
+    path('tasks/<int:task_id>/students/<int:student_id>/evaluation/', TaskEvaluationDetailView.as_view(), name='task-evaluation-detail'),
+    path('tasks/<int:task_id>/evaluations/', EvaluatedStudentsListView.as_view(), name='evaluated-students-list'),
+
+    path('mentor_registor/',MentorRegisterView.as_view()),
+    
+]

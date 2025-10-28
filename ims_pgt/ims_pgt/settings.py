@@ -49,6 +49,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -133,9 +134,6 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
-STATIC_URL = 'static/'
-MEDIA_URL ='media/'
-MEDIA_ROOT = BASE_DIR/'media'
 
 
 # Default primary key field type
@@ -155,16 +153,31 @@ REST_FRAMEWORK = {
     ]
 }
 
-
-import environ
 import os
+import environ
 
-env = environ.Env()
-# Explicitly specify the .env file path
+# Initialize environment
+env = environ.Env(
+    DEBUG=(bool, False)
+)
+
+# Read .env file
 environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
 
-DATABASES = {
-    'default': env.db(),  # automatically reads DATABASE_URL from .env
-}
+# SECURITY
 SECRET_KEY = env('SECRET_KEY')
-DEBUG = env.bool('DEBUG', default=False)
+DEBUG = env('DEBUG')
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['localhost'])
+
+# DATABASE
+DATABASES = {
+    'default': env.db(),  # reads DATABASE_URL automatically
+}
+
+# STATIC FILES (important for Render)
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+
+
+# Other production tweaks
+CSRF_TRUSTED_ORIGINS = ['https://*.onrender.com']
